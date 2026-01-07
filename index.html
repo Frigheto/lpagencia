@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kronos Assessoria - Tráfego Pago e Automações para Escritórios</title>
+    <meta name="description" content="Transforme seu escritório com tráfego pago estratégico e automações inteligentes. Mais clientes qualificados e processos otimizados.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-black: #000000;
+            --bg-dark: #0a0f1a;
+            --bg-card: #1a1f2e;
+            --primary-blue: #0D6EFD;
+            --primary-blue-hover: #0B5ED7;
+            --text-white: #FFFFFF;
+            --text-gray: #8A92A6;
+            --text-light-gray: #B4B9C6;
+            --border-gray: #2a2f3e;
+            --success-green: #00D991;
+            --warning-orange: #FF9F43;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Header */
+        header {
+            padding: 20px 0;
+            background: var(--bg-black);
+            border-bottom: 1px solid var(--border-gray);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-blue);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 2px solid white;
+            border-radius: 3px;
+            transform: rotate(45deg);
+        }
+        
+        nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        
+        nav a {
+            color: var(--text-light-gray);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--text-white);
+        }
+        
+        .cta-button {
+            background: var(--primary-blue);
+            color: var(--text-white);
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background: var(--primary-blue-hover);
+            transform: translateY(-2px);
+        }
+        
+        .cta-button.large {
+            padding: 16px 40px;
+            font-size: 16px;
+            border-radius: 10px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+        
+        .hero-content h1 span {
+            color: var(--text-white);
+            background: linear-gradient(90deg, var(--primary-blue) 0%, #0a58ca 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 48px;
+        }
+        
+        .stat-item h3 {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .stat-item p {
+            font-size: 14px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+        
+        .hero-visual {
+            position: relative;
+        }
+        
+        .mockup-container {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-gray);
+        }
+        
+        .mockup-image {
+            width: 100%;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1a1f2e 0%, #0a0f1a 100%);
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mockup-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 80px;
+        }
+        
+        .section-label {
+            display: inline-block;
+            background: rgba(13, 110, 253, 0.1);
+            color: var(--primary-blue);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(13, 110, 253, 0.2);
+        }
+        
+        .section-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .section-description {
+            font-size: 18px;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+        
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gray);
+            border-radius: 16px;
+            padding: 40px 32px;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 8px 24px rgba(13, 110, 253, 0.15);
+        }
+        
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(13, 110, 253, 0.1);
+            border: 2px solid rgba(13, 110, 253, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-blue);
+            border-radius: 4px;
+            opacity: 0.8;
+        }
+        
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            color: var(--text-gray);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        
+        .service-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gray);
+            border-radius: 20px;
+            padding: 48px 40px;
+        }
+        
+        .service-block h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text-white);
+            padding-left: 40px;
+            position: relative;
+        }
+        
+        .service-block h3::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 4px;
+        }
+        
+        .service-block p {
+            font-size: 16px;
+            color: var(--text-light-gray);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+        
+        .service-list {
+            list-style: none;
+        }
+        
+        .service-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            color: var(--text-light-gray);
+        }
+        
+        .service-list li::before {
+            content: "✓";
+            color: var(--success-green);
+            font-size: 20px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        /* How It Works */
+        .steps-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gray);
+            border-radius: 24px;
+            padding: 60px 50px;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+        }
+        
+        .step-card {
+            text-align: left;
+        }
+        
+        .step-number {
+            width: 56px;
+            height: 56px;
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .step-number::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .step-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .step-card p {
+            color: var(--text-gray);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0a58ca 100%);
+            border-radius: 24px;
+            padding: 80px 60px;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .cta-features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+        
+        .cta-button.white {
+            background: white;
+            color: var(--primary-blue);
+        }
+        
+        .cta-button.white:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px 0 40px;
+            border-top: 1px solid var(--border-gray);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .footer-brand p {
+            color: var(--text-gray);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        .footer-section h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--text-white);
+        }
+        
+        .footer-bottom {
+            padding-top: 32px;
+            border-top: 1px solid var(--border-gray);
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+        
+        .whatsapp-float::before {
+            content: '';
+            width: 28px;
+            height: 28px;
+            background: white;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01z'/%3E%3C/svg%3E") no-repeat center;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01z'/%3E%3C/svg%3E") no-repeat center;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .hero-content h1 {
+                font-size: 42px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+            
+            .cta-section {
+                padding: 60px 32px;
+            }
+            
+            .cta-features {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>Kronos Assessoria</span>
+                </div>
+                <nav>
+                    <a href="#servicos">Serviços</a>
+                    <a href="#como-funciona">Como Funciona</a>
+                    <a href="#contato">Contato</a>
+                    <a href="#agendar" class="cta-button">Agendar Consultoria</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Transforme Seu Escritório com <span>Tráfego Pago e Automação</span></h1>
+                    <p>Atraia clientes qualificados todos os dias e automatize processos operacionais e comerciais do seu escritório com estratégias comprovadas de marketing digital e IA.</p>
+                    <a href="#agendar" class="cta-button large">Falar com Especialista</a>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>98%</h3>
+                            <p>Taxa de precisão</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>50%</h3>
+                            <p>Tempo economizado</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>Máxima</h3>
+                            <p>Conversão</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="mockup-container">
+                        <div class="mockup-image">
+                            <!-- Placeholder para imagem/mockup -->
+                            <img src="https://via.placeholder.com/600x450/1a1f2e/0D6EFD?text=Dashboard+de+Automacao" alt="Dashboard de Automação">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Recursos -->
+    <section id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Recursos Revolucionários</div>
+                <h2 class="section-title">Soluções Completas para Escritórios</h2>
+                <p class="section-description">Combine tráfego pago estratégico com automações inteligentes que transformam visitantes em clientes e otimizam toda a operação do seu escritório.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Personalização Total</h3>
+                    <p>Cada solução é desenhada nos detalhes do seu escritório. Entendemos seu processo comercial para criar campanhas e automações que realmente convertem.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Atendimento Humanizado</h3>
+                    <p>Nossos agentes de IA podem ser digitais, mas o atendimento é sempre humano, empático e consultivo com foco na experiência do cliente final.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Foco em Resultados</h3>
+                    <p>Não vendemos tecnologia por status. Nosso objetivo é simples: gerar faturamento para seu escritório através de campanhas bem estruturadas.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Aprimoramento Contínuo</h3>
+                    <p>Estamos em constante evolução. Monitoramos, ajustamos e melhoramos as campanhas e automações com base em dados e feedbacks, sempre com foco na performance.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Entendimento das Dores</h3>
+                    <p>Atuamos diretamente nas dores reais dos escritórios: falta de tempo, atendimento desorganizado, perda de leads e processos comerciais ineficientes.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Educação e Transparência</h3>
+                    <p>Acreditamos que ensinar nossos clientes a entender a estratégia é tão importante quanto implementar. Por isso, oferecemos consultoria e ensino acessível, prático e direto ao ponto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Serviços Principais -->
+    <section style="background: linear-gradient(180deg, transparent 0%, rgba(13, 110, 253, 0.03) 100%);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Nossos Serviços</div>
+                <h2 class="section-title">O Que Fazemos Pelo Seu Escritório</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-block">
+                    <h3>Tráfego Pago Estratégico</h3>
+                    <p>Campanhas profissionais no Meta Ads e Google Ads para atrair clientes qualificados diariamente para seu escritório.</p>
+                    <ul class="service-list">
+                        <li>Planejamento estratégico de campanhas</li>
+                        <li>Criação de anúncios de alta conversão</li>
+                        <li>Segmentação precisa do público-alvo</li>
+                        <li>Otimização contínua de performance</li>
+                        <li>Relatórios transparentes de resultados</li>
+                        <li>Gestão de orçamento inteligente</li>
+                    </ul>
+                </div>
+                
+                <div class="service-block">
+                    <h3>Automações Inteligentes</h3>
+                    <p>Sistemas de IA e automação que eliminam trabalho manual, qualificam leads e otimizam processos operacionais e comerciais.</p>
+                    <ul class="service-list">
+                        <li>Chatbots de qualificação de leads</li>
+                        <li>Agendamento automático via WhatsApp</li>
+                        <li>CRM integrado e automatizado</li>
+                        <li>Follow-up inteligente de clientes</li>
+                        <li>Automação de documentos e contratos</li>
+                        <li>Relatórios e dashboards em tempo real</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Como Funciona -->
+    <section id="como-funciona">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Como Funciona</div>
+                <h2 class="section-title">Comece em Minutos</h2>
+                <p class="section-description">Processo de implementação simplificado, projetado para escritórios ocupados que querem resultados rápidos.</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <h3>Diagnóstico Personalizado</h3>
+                        <p>Configuramos sua estratégia (Tráfego ou Automação) com base nas rotinas do seu escritório e processo comercial. Nossa equipe cuida da parte técnica e da personalização completa.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <h3>Treinamento com Seu Time</h3>
+                        <p>Nossas soluções têm capacidade de entender os processos do seu atendimento, linguagem da sua área e jornada do cliente para agir de forma integrada, consultiva e eficiente.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <h3>Automação em Ação</h3>
+                        <p>Do agendamento à atualização de dados em tempo real, suas campanhas começam a operar com precisão, oferecendo atendimento automatizado, inteligente e sempre disponível.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Final -->
+    <section>
+        <div class="container">
+            <div class="cta-section">
+                <h2>Pronto para Transformar Seu Escritório?</h2>
+                <p>Junte-se aos escritórios que confiam em nossas soluções para atrair mais clientes e otimizar operações.</p>
+                
+                <div class="cta-features">
+                    <div class="cta-feature">
+                        <span style="color: white; font-weight: 700;">•</span>
+                        <span>Consultoria Gratuita</span>
+                    </div>
+                    <div class="cta-feature">
+                        <span style="color: white; font-weight: 700;">•</span>
+                        <span>Implementação Rápida</span>
+                    </div>
+                    <div class="cta-feature">
+                        <span style="color: white; font-weight: 700;">•</span>
+                        <span>Suporte Dedicado</span>
+                    </div>
+                </div>
+                
+                <a href="#contato" class="cta-button large white">Falar com Especialista</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kronos Assessoria</h3>
+                    <p>Transformamos escritórios através de tráfego pago estratégico e automações inteligentes que geram resultados reais.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Serviços</h4>
+                    <ul class="footer-links">
+                        <li><a href="#servicos">Tráfego Pago</a></li>
+                        <li><a href="#servicos">Automações</a></li>
+                        <li><a href="#servicos">Consultoria</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Empresa</h4>
+                    <ul class="footer-links">
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                        <li><a href="#cases">Cases</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <ul class="footer-links">
+                        <li><a href="#ajuda">Central de Ajuda</a></li>
+                        <li><a href="#privacidade">Privacidade</a></li>
+                        <li><a href="#termos">Termos de Uso</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kronos Assessoria. Todos os direitos reservados | Santa Maria, RS, Brasil</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5555999999999" class="whatsapp-float" target="_blank" title="Fale Conosco"></a>
+    
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
